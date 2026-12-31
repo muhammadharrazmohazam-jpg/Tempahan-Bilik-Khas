@@ -1,0 +1,471 @@
+<!-- ... existing code ... -->
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2" aria-label="Navigasi Utama">
+        <span id="storage-badge" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+          Mod Lokal
+        </span>
+        <button id="btn-sync-now" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-100 border border-slate-200 transition" title="Sinkronkan Semula">
+          Sinkron
+        </button>
+        <button id="btn-open-cloud-modal" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 transition">
+          Storan Awan
+        </button>
+        <button data-tab="tempahan" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium transition bg-sky-700 text-white">
+<!-- ... existing code ... -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-800">Draf Ringkasan Laporan ke Admin Bilik (E-mel / WhatsApp)</h3>
+            <div class="flex flex-wrap gap-2">
+              <a id="btn-mailto-draft" href="#" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-medium transition">
+                Buka E-mel
+              </a>
+              <a id="btn-whatsapp-draft" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition">
+                Hantar WhatsApp
+              </a>
+              <button id="btn-copy-draft" type="button" class="px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-medium transition">
+                Salin Draf Laporan
+              </button>
+            </div>
+          </div>
+          <textarea id="report-draft" rows="6" readonly class="w-full rounded-xl border border-slate-300 bg-white p-3 text-xs font-mono text-slate-700 outline-none"></textarea>
+        </div>
+<!-- ... existing code ... -->
+    <!-- TAB 4: GITHUB PAGES & BACKUP/RESTORE JSON -->
+    <section id="tab-panduan" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <h2 class="text-lg font-bold text-slate-900">Eksport, Import & Migrasi Data</h2>
+          <p class="text-sm text-slate-600">
+            Mod lalai menggunakan <code class="bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code>. Apabila Firebase Firestore diaktifkan, semua peranti berkongsi data masa nyata.
+          </p>
+          <div class="flex flex-wrap gap-2.5">
+            <button id="btn-push-cloud" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium">
+              Muat Naik Data Lokal ke Awan
+            </button>
+            <button id="btn-pull-cloud" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium">
+              Muat Turun Awan ke Lokal
+            </button>
+            <button id="btn-export-json" type="button" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-medium">
+              Muat Turun Backup JSON
+            </button>
+            <label class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium cursor-pointer">
+              Import Fail JSON
+              <input id="input-import-json" type="file" accept=".json" class="hidden" />
+            </label>
+            <button id="btn-reset-demo" type="button" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-medium">
+              Reset Data Lalai
+            </button>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-slate-600 pt-1">
+            <input id="include-cloud-config-export" type="checkbox" class="rounded border-slate-300" />
+            Sertakan konfigurasi Firebase (apiKey dll.) semasa eksport JSON
+          </label>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-3">
+          <h2 class="text-lg font-bold text-slate-900">Panduan GitHub Pages & Firestore Rules</h2>
+          <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1.5">
+            <li>Muat naik fail ini sebagai <code class="bg-slate-100 px-1.5 py-0.5 rounded">index.html</code> ke GitHub &amp; aktifkan <strong>Settings &gt; Pages</strong>.</li>
+            <li>Cipta projek Firebase &rarr; <strong>Firestore Database</strong> &rarr; klik <strong>Storan Awan</strong> di atas dan tampal konfigurasi.</li>
+            <li>Gunakan peraturan asas Firestore di bawah untuk ujian sekolah:</li>
+          </ol>
+          <pre class="rounded-xl bg-slate-900 text-slate-100 p-3 text-xs overflow-x-auto">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /skwm1/{docId} {
+      allow read, write: if true;
+    }
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Tetapan Storan Awan (Firebase Firestore) -->
+  <div id="cloud-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Tetapan Storan Awan (Firebase Firestore)</h3>
+          <p class="text-xs text-slate-500">Konfigurasi disimpan di <code class="bg-slate-100 px-1 rounded">localStorage</code> peranti ini sahaja.</p>
+        </div>
+        <button id="btn-close-cloud-modal" type="button" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <form id="cloud-config-form" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">apiKey</label>
+            <input id="fb-apiKey" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">authDomain</label>
+            <input id="fb-authDomain" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">projectId</label>
+            <input id="fb-projectId" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">storageBucket</label>
+            <input id="fb-storageBucket" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">messagingSenderId</label>
+            <input id="fb-messagingSenderId" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">appId</label>
+            <input id="fb-appId" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono outline-none" />
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-between items-center gap-2 pt-2">
+          <button id="btn-disable-cloud" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold">
+            Kembali ke Mod Lokal
+          </button>
+          <div class="flex gap-2">
+            <button id="btn-test-cloud" type="button" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-semibold">
+              Uji Sambungan
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold">
+              Simpan &amp; Aktifkan Awan
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+<!-- ... existing code ... -->
+      const STORAGE_KEY = 'skwm1_bilik_khas_v1';
+      const CLOUD_CONFIG_KEY = 'skwm1_firebase_config_v1';
+      const SUPER_ADMIN_PIN = '1234';
+
+      const DEFAULT_STATE = {
+        rooms: [
+          { id: 'r1', name: 'Bilik Komputer 1', adminName: 'Cikgu Hafiz', contact: 'hafiz@skwm1.edu.my', pin: '2001', autoApprove: true },
+          { id: 'r2', name: 'Bilik Sains 1', adminName: 'Puan Salmah', contact: 'salmah@skwm1.edu.my', pin: '2002', autoApprove: true },
+          { id: 'r3', name: 'Bilik Sains 2', adminName: 'Encik Azman', contact: 'azman@skwm1.edu.my', pin: '2003', autoApprove: true },
+          { id: 'r4', name: 'Bilik Komputer 2', adminName: 'Cikgu Nurul', contact: 'nurul@skwm1.edu.my', pin: '2004', autoApprove: true },
+          { id: 'r5', name: 'Bilik Muzik', adminName: 'Cikgu Daniel', contact: 'daniel@skwm1.edu.my', pin: '2005', autoApprove: true },
+          { id: 'r6', name: 'Bilik Media (Wangsa Bitara)', adminName: 'Puan Farah', contact: 'farah@skwm1.edu.my', pin: '2006', autoApprove: false },
+          { id: 'r7', name: 'Bilik Gerakan', adminName: 'Ustaz Hakim', contact: 'hakim@skwm1.edu.my', pin: '2007', autoApprove: false },
+          { id: 'r8', name: 'Pusat Sumber', adminName: 'Puan Rohani', contact: 'rohani@skwm1.edu.my', pin: '2008', autoApprove: true },
+          { id: 'r9', name: 'Bilik Kesihatan', adminName: 'Cikgu Mariam', contact: 'mariam@skwm1.edu.my', pin: '2009', autoApprove: true }
+        ],
+        teachers: [
+          'Cikgu Ahmad Faizal',
+          'Puan Siti Aishah',
+          'Cikgu Lim Wei Ming',
+          'Puan Kavitha Devi',
+          'Ustazah Norhayati',
+          'Encik Mohd Zaki',
+          'Cikgu Sharifah',
+          'Puan Tan Mei Fang'
+        ],
+        bookings: []
+      };
+
+      let state = loadState();
+      let adminSession = null;
+      let cloudDb = null;
+      let cloudUnsub = null;
+      let cloudStatus = 'local'; // 'local' | 'active' | 'error'
+
+      function getCloudConfig() {
+        try {
+          const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function updateStorageBadge() {
+        const badge = document.getElementById('storage-badge');
+        if (cloudStatus === 'active') {
+          badge.textContent = 'Awan Aktif';
+          badge.className = 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200';
+        } else if (cloudStatus === 'error') {
+          badge.textContent = 'Ralat Sambungan';
+          badge.className = 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200';
+        } else {
+          badge.textContent = 'Mod Lokal';
+          badge.className = 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+        }
+      }
+
+      async function loadFirestoreSdk() {
+        if (window.firestoreCompat) return window.firestoreCompat;
+        await new Promise((resolve, reject) => {
+          const s1 = document.createElement('script');
+          s1.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';
+          s1.onload = () => {
+            const s2 = document.createElement('script');
+            s2.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js';
+            s2.onload = () => {
+              window.firestoreCompat = window.firebase;
+              resolve();
+            };
+            s2.onerror = reject;
+            document.head.appendChild(s2);
+          };
+          s1.onerror = reject;
+          document.head.appendChild(s1);
+        });
+        return window.firestoreCompat;
+      }
+
+      async function initCloudSync(cfg, showNotice = false) {
+        if (!cfg || !cfg.apiKey || !cfg.projectId) {
+          cloudStatus = 'local';
+          updateStorageBadge();
+          return;
+        }
+        try {
+          const fb = await loadFirestoreSdk();
+          const appName = 'skwm1_cloud_app';
+          const existing = fb.apps.find((a) => a.name === appName);
+          const app = existing || fb.initializeApp(cfg, appName);
+          cloudDb = app.firestore();
+
+          if (cloudUnsub) {
+            cloudUnsub();
+            cloudUnsub = null;
+          }
+
+          const docRef = cloudDb.collection('skwm1').doc('state');
+          const snap = await docRef.get();
+          if (!snap.exists) {
+            await docRef.set({
+              rooms: state.rooms,
+              teachers: state.teachers,
+              bookings: state.bookings,
+              updatedAt: new Date().toISOString()
+            });
+          }
+
+          cloudUnsub = docRef.onSnapshot(
+            (docSnap) => {
+              if (docSnap.exists) {
+                const d = docSnap.data();
+                state = {
+                  rooms: Array.isArray(d.rooms) ? d.rooms : state.rooms,
+                  teachers: Array.isArray(d.teachers) ? d.teachers : state.teachers,
+                  bookings: Array.isArray(d.bookings) ? d.bookings : state.bookings
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                cloudStatus = 'active';
+                updateStorageBadge();
+                renderAll();
+              }
+            },
+            () => {
+              cloudStatus = 'error';
+              updateStorageBadge();
+              if (showNotice) showToast('Ralat sinkronisasi Firestore.', 'error');
+            }
+          );
+
+          cloudStatus = 'active';
+          updateStorageBadge();
+          if (showNotice) showToast('Sambungan storan awan Firestore aktif.');
+        } catch {
+          cloudStatus = 'error';
+          updateStorageBadge();
+          if (showNotice) showToast('Gagal menyambung ke Firebase Firestore.', 'error');
+        }
+      }
+
+      async function pushStateToCloud() {
+        if (!cloudDb) {
+          showToast('Aktifkan Storan Awan terlebih dahulu.', 'error');
+          return;
+        }
+        await cloudDb.collection('skwm1').doc('state').set({
+          rooms: state.rooms,
+          teachers: state.teachers,
+          bookings: state.bookings,
+          updatedAt: new Date().toISOString()
+        });
+        showToast('Data lokal berjaya dimuat naik ke awan.');
+      }
+
+      async function pullStateFromCloud() {
+        if (!cloudDb) {
+          showToast('Aktifkan Storan Awan terlebih dahulu.', 'error');
+          return;
+        }
+        const snap = await cloudDb.collection('skwm1').doc('state').get();
+        if (!snap.exists) {
+          showToast('Tiada dokumen awan ditemui.', 'error');
+          return;
+        }
+        const d = snap.data();
+        state = {
+          rooms: Array.isArray(d.rooms) ? d.rooms : state.rooms,
+          teachers: Array.isArray(d.teachers) ? d.teachers : state.teachers,
+          bookings: Array.isArray(d.bookings) ? d.bookings : state.bookings
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderAll();
+        showToast('Data awan berjaya dimuat turun ke lokal.');
+      }
+// ... existing code ...
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (cloudDb && cloudStatus === 'active') {
+            cloudDb.collection('skwm1').doc('state').set({
+              rooms: state.rooms,
+              teachers: state.teachers,
+              bookings: state.bookings,
+              updatedAt: new Date().toISOString()
+            }).catch(() => {
+              cloudStatus = 'error';
+              updateStorageBadge();
+            });
+          }
+        } catch (err) {
+          showToast('Gagal menyimpan data ke pelayar.', 'error');
+        }
+      }
+// ... existing code ...
+        const draft = [
+          `LAPORAN BULANAN TEMPAHAN BILIK KHAS - SK WANGSA MAJU SEKSYEN 1`,
+          `Bulan: ${monthVal} | Skop: ${scopeLabel}`,
+          `Jumlah Tempahan: ${rows.length}`,
+          `Rujukan Admin:\n${adminContactLabel}`,
+          `---`,
+          ...(rows.length
+            ? rows.map((b, i) => `${i + 1}. ${b.date} | ${getRoomById(b.roomId)?.name || '-'} | ${b.slot} | ${b.teacher} (${b.purpose})`)
+            : ['Tiada tempahan direkodkan.'])
+        ].join('\n');
+        document.getElementById('report-draft').value = draft;
+
+        const targetAdmin = roomFilter !== 'ALL' ? getRoomById(roomFilter) : null;
+        const emailContact = targetAdmin && targetAdmin.contact.includes('@') ? targetAdmin.contact : '';
+        document.getElementById('btn-mailto-draft').href =
+          `mailto:${encodeURIComponent(emailContact)}?subject=${encodeURIComponent(`Laporan Bulanan Bilik Khas (${monthVal}) - SKWM1`)}&body=${encodeURIComponent(draft)}`;
+        const phoneDigits = targetAdmin ? targetAdmin.contact.replace(/\D/g, '') : '';
+        document.getElementById('btn-whatsapp-draft').href = phoneDigits
+          ? `https://wa.me/${phoneDigits}?text=${encodeURIComponent(draft)}`
+          : `https://wa.me/?text=${encodeURIComponent(draft)}`;
+      }
+// ... existing code ...
+      // Events: Cloud Modal & Sync
+      document.getElementById('btn-open-cloud-modal').addEventListener('click', () => {
+        const cfg = getCloudConfig() || {};
+        document.getElementById('fb-apiKey').value = cfg.apiKey || '';
+        document.getElementById('fb-authDomain').value = cfg.authDomain || '';
+        document.getElementById('fb-projectId').value = cfg.projectId || '';
+        document.getElementById('fb-storageBucket').value = cfg.storageBucket || '';
+        document.getElementById('fb-messagingSenderId').value = cfg.messagingSenderId || '';
+        document.getElementById('fb-appId').value = cfg.appId || '';
+        document.getElementById('cloud-modal').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-close-cloud-modal').addEventListener('click', () => {
+        document.getElementById('cloud-modal').classList.add('hidden');
+      });
+
+      document.getElementById('btn-test-cloud').addEventListener('click', async () => {
+        const cfg = {
+          apiKey: document.getElementById('fb-apiKey').value.trim(),
+          authDomain: document.getElementById('fb-authDomain').value.trim(),
+          projectId: document.getElementById('fb-projectId').value.trim(),
+          storageBucket: document.getElementById('fb-storageBucket').value.trim(),
+          messagingSenderId: document.getElementById('fb-messagingSenderId').value.trim(),
+          appId: document.getElementById('fb-appId').value.trim()
+        };
+        await initCloudSync(cfg, true);
+      });
+
+      document.getElementById('cloud-config-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const cfg = {
+          apiKey: document.getElementById('fb-apiKey').value.trim(),
+          authDomain: document.getElementById('fb-authDomain').value.trim(),
+          projectId: document.getElementById('fb-projectId').value.trim(),
+          storageBucket: document.getElementById('fb-storageBucket').value.trim(),
+          messagingSenderId: document.getElementById('fb-messagingSenderId').value.trim(),
+          appId: document.getElementById('fb-appId').value.trim()
+        };
+        localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cfg));
+        document.getElementById('cloud-modal').classList.add('hidden');
+        await initCloudSync(cfg, true);
+      });
+
+      document.getElementById('btn-disable-cloud').addEventListener('click', () => {
+        localStorage.removeItem(CLOUD_CONFIG_KEY);
+        if (cloudUnsub) {
+          cloudUnsub();
+          cloudUnsub = null;
+        }
+        cloudDb = null;
+        cloudStatus = 'local';
+        updateStorageBadge();
+        document.getElementById('cloud-modal').classList.add('hidden');
+        showToast('Kembali ke Mod Lokal (localStorage).');
+      });
+
+      document.getElementById('btn-sync-now').addEventListener('click', async () => {
+        const cfg = getCloudConfig();
+        if (!cfg) {
+          showToast('Sedang menggunakan Mod Lokal.', 'success');
+          return;
+        }
+        await initCloudSync(cfg, true);
+      });
+
+      document.getElementById('btn-push-cloud').addEventListener('click', () => pushStateToCloud());
+      document.getElementById('btn-pull-cloud').addEventListener('click', () => pullStateFromCloud());
+
+      // Events: Backup / Restore JSON & GitHub
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const includeConfig = document.getElementById('include-cloud-config-export').checked;
+        const payload = includeConfig ? { ...state, firebaseConfig: getCloudConfig() } : state;
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `backup-skwm1-${todayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Sandaran JSON berjaya dimuat turun.');
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed.rooms) || !Array.isArray(parsed.teachers) || !Array.isArray(parsed.bookings)) {
+              throw new Error('Format tidak sah');
+            }
+            state = { rooms: parsed.rooms, teachers: parsed.teachers, bookings: parsed.bookings };
+            if (parsed.firebaseConfig && parsed.firebaseConfig.projectId) {
+              localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(parsed.firebaseConfig));
+              await initCloudSync(parsed.firebaseConfig, true);
+            }
+            saveState();
+            showToast('Data JSON berjaya diimport.');
+            renderAll();
+          } catch {
+            showToast('Fail JSON tidak sah.', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+// ... existing code ...
+      const initialCloudCfg = getCloudConfig();
+      if (initialCloudCfg) {
+        initCloudSync(initialCloudCfg, false);
+      } else {
+        updateStorageBadge();
+      }
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
