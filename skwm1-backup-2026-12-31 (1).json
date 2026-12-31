@@ -1,0 +1,86 @@
+{
+  "rooms": [
+    {
+      "id": "r1",
+      "name": "Bilik Komputer 1",
+      "adminName": "Cikgu Hafiz",
+      "contact": "hafiz@skwm1.edu.my",
+      "pin": "2001",
+      "autoApprove": true
+    },
+    {
+      "id": "r2",
+      "name": "Bilik Sains 1",
+      "adminName": "Puan Salmah",
+      "contact": "salmah@skwm1.edu.my",
+      "pin": "2002",
+      "autoApprove": true
+    },
+    {
+      "id": "r3",
+      "name": "Bilik Sains 2",
+      "adminName": "Encik Azman",
+      "contact": "azman@skwm1.edu.my",
+      "pin": "2003",
+      "autoApprove": true
+    },
+    {
+      "id": "r4",
+      "name": "Bilik Komputer 2",
+      "adminName": "Cikgu Nurul",
+      "contact": "nurul@skwm1.edu.my",
+      "pin": "2004",
+      "autoApprove": true
+    },
+    {
+      "id": "r5",
+      "name": "Bilik Muzik",
+      "adminName": "Cikgu Daniel",
+      "contact": "daniel@skwm1.edu.my",
+      "pin": "2005",
+      "autoApprove": true
+    },
+    {
+      "id": "r6",
+      "name": "Bilik Media (Wangsa Bitara)",
+      "adminName": "Puan Farah",
+      "contact": "farah@skwm1.edu.my",
+      "pin": "2006",
+      "autoApprove": false
+    },
+    {
+      "id": "r7",
+      "name": "Bilik Gerakan",
+      "adminName": "Ustaz Hakim",
+      "contact": "hakim@skwm1.edu.my",
+      "pin": "2007",
+      "autoApprove": false
+    },
+    {
+      "id": "r8",
+      "name": "Pusat Sumber",
+      "adminName": "Puan Rohani",
+      "contact": "rohani@skwm1.edu.my",
+      "pin": "2008",
+      "autoApprove": true
+    },
+    {
+      "id": "r9",
+      "name": "Bilik Kesihatan",
+      "adminName": "Cikgu Mariam",
+      "contact": "mariam@skwm1.edu.my",
+      "pin": "2009",
+      "autoApprove": true
+    }
+  ],
+  "teachers": [
+    "Cikgu Ahmad Faizal",
+    "Puan Siti Aishah",
+    "Cikgu Lim Wei Ming",
+    "Puan Kavitha Devi",
+    "Ustazah Norhayati",
+    "Encik Mohd Zaki"
+  ],
+  "bookings": [],
+  "firebaseConfig": null
+}
